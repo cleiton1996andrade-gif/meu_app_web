@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu App Web</title>
+</head>
+<body>
+    <h1>Registros de Processos</h1>
+
+    <!-- Botão para adicionar -->
+    <a href="{{ url_for('add') }}">Adicionar Processo</a>
+    <br><br>
+
+    <!-- Tabela -->
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Número do Processo</th>
+            <th>Data Publicação</th>
+            <th>Prazo Final</th>
+            <th>Ações</th>
+        </tr>
+
+        {% for p in processos %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.nome }}</td>
+            <td>{{ p.numero_processo }}</td>
+            <td>{{ p.data_publicacao }}</td>
+            <td>{{ p.prazo_final }}</td>
+            <td>
+                <!-- Editar -->
+                <a href="{{ url_for('edit', id=p.id) }}">Editar</a> | 
+
+                <!-- Excluir com confirmação -->
+                <a href="{{ url_for('delete', id=p.id) }}"
+                   onclick="return confirm('Tem certeza que deseja excluir este registro?');">
+                   Excluir
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

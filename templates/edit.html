@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Processo</title>
+</head>
+<body>
+    <h2>Editar Processo</h2>
+    <form method="POST">
+        Nome: <input type="text" name="nome" value="{{ processo.nome }}" required><br>
+        Número do Processo: <input type="text" name="numero_processo" value="{{ processo.numero_processo }}" required><br>
+        Data Publicação: <input type="text" name="data_publicacao" value="{{ processo.data_publicacao }}" required><br>
+        Prazo Final: <input type="text" name="prazo_final" value="{{ processo.prazo_final }}" required><br>
+        <button type="submit">Salvar Alterações</button>
+    </form>
+    <a href="{{ url_for('home') }}">Voltar</a>
+</body>
+</html>
